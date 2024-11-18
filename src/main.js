@@ -16,11 +16,6 @@ const srcDOM = document.getElementById('src')
 const pixelDOM = document.getElementById("pixel")
 const pixelCtx = pixelDOM.getContext('2d')
 
-pixelCtx.imageSmoothingEnabled =
-	pixelCtx.mozImageSmoothingEnabled =
-	pixelCtx.webkitImageSmoothingEnabled =
-	pixelCtx.msImageSmoothingEnabled = false
-
 /**
  * 像素化dom
  */
@@ -95,6 +90,11 @@ const setOriginal = async function(file) {
 
 	pixelDOM.width = srcDOM.width
 	pixelDOM.height = srcDOM.height
+
+	pixelCtx.imageSmoothingEnabled =
+		pixelCtx.mozImageSmoothingEnabled =
+		pixelCtx.webkitImageSmoothingEnabled =
+		pixelCtx.msImageSmoothingEnabled = false
 
 	downloaderDOM.download = 'pixel_' + file.name.split('.')[0] + '.png'
 
