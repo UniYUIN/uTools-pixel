@@ -107,9 +107,12 @@ const toPixel = async function() {
 	//通过canvas缩小原图
 	canvasDOM.width = precision * srcDOM.width / 100
 	canvasDOM.height = precision * srcDOM.height / 100
+	
+	canvasCtx.clearRect(0, 0, canvasDOM.width, canvasDOM.height)
 	canvasCtx.drawImage(srcDOM, 0, 0, canvasDOM.width, canvasDOM.height)
-
+		
 	//将缩小后的原图画在输出canvas上
+	pixelCtx.clearRect(0, 0, pixelDOM.width, pixelDOM.height)
 	pixelCtx.drawImage(canvasDOM, 0, 0, pixelDOM.width, pixelDOM.height)
 
 	downloaderDOM.href = pixelDOM.toDataURL('image/png', 1)
