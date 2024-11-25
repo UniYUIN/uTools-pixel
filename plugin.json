@@ -1,6 +1,7 @@
 {
 	"main": "src/index.html",
 	"logo": "src/static/logo.png",
+	"preload": "src/preload.js",
 	"features": [{
 		"code": "pixel",
 		"explain": "将图片转为像素风格",
