@@ -1,6 +1,6 @@
 {
 	"main": "src/index.html",
-	"logo": "src/static/logo.png",
+	"logo": "static/logo.png",
 	"preload": "src/preload.js",
 	"features": [{
 		"code": "pixel",
