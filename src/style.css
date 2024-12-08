@@ -1,0 +1,54 @@
+@font-face {
+	font-family: fusion;
+	src: url(static/fusion.subset.ttf);
+}
+
+body {
+	font-family: fusion;
+	font-size: 1em;
+}
+
+#activity {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background-color: #fff;
+}
+
+#main div {
+	margin: 10px 0;
+}
+
+.item {
+	text-align: center;
+}
+
+#images {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+button {
+	border-radius: 5px;
+	border: 1px solid transparent;
+	padding: 0.3em;
+	font-family: inherit;
+	background-color: #f8f8f8;
+	cursor: pointer;
+	transition: border-color 0.25s;
+}
+
+button:hover {
+	border-color: #646cff;
+}
+
+button:focus,
+button:focus-visible {
+	outline: 4px auto -webkit-focus-ring-color;
+}

@@ -1,0 +1,11 @@
+{
+	"main": "src/index.html",
+	"logo": "src/static/logo.png",
+	"features": [{
+		"code": "pixel",
+		"explain": "将图片转为像素风格",
+		"cmds": [
+			"pixel", "像素"
+		]
+	}]
+}
