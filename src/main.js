@@ -55,7 +55,9 @@ copyDOM.addEventListener('click', () => {
 
 precisionDOM.addEventListener('change', (e) => {
 	precision = e.target.value
-	toPixel(file)
+	
+	toPixel()
+	
 	return true
 })
 
@@ -64,7 +66,9 @@ fileDOM.addEventListener('change', async e => {
 	if (!files?.length) {
 		return
 	}
-	await toPixel(files[0])
+	
+	file = files[0]
+	await toPixel()
 
 	activityDOM.style.display = 'none'
 	mainDOM.style.display = 'block'
@@ -72,25 +76,22 @@ fileDOM.addEventListener('change', async e => {
 	utools.showMainWindow()
 })
 
-const toPixel = async function(f) {
-	file = f
-
+const toPixel = async function() {
 	const [promise, onResolve, onReject] = createPromise()
 
 	const img = await readFile(file)
 
 	await loadImage(img)
 
-	const ratio = srcDOM.naturalHeight / srcDOM.naturalWidth
-
 	const scale = clientWidth / srcDOM.naturalWidth
 
+	//拉伸原图
 	srcDOM.width = srcDOM.naturalWidth * scale
 	srcDOM.height = srcDOM.naturalHeight * scale
 
-	//
+	//通过canvas缩小原图
 	canvasDOM.width = precision * srcDOM.width / 100
-	canvasDOM.height = canvasDOM.width
+	canvasDOM.height = precision * srcDOM.height / 100
 	canvasCtx.drawImage(srcDOM, 0, 0, canvasDOM.width, canvasDOM.height)
 
 	pixelDOM.width = srcDOM.width
@@ -101,6 +102,7 @@ const toPixel = async function(f) {
 		pixelCtx.webkitImageSmoothingEnabled =
 		pixelCtx.msImageSmoothingEnabled = false
 
+	//将缩小后的原图画在输出canvas上
 	pixelCtx.drawImage(canvasDOM, 0, 0, pixelDOM.width, pixelDOM.height)
 
 	downloaderDOM.href = pixelDOM.toDataURL('image/png', 1)
