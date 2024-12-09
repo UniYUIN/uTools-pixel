@@ -16,6 +16,11 @@ const srcDOM = document.getElementById('src')
 const pixelDOM = document.getElementById("pixel")
 const pixelCtx = pixelDOM.getContext('2d')
 
+pixelCtx.imageSmoothingEnabled =
+	pixelCtx.mozImageSmoothingEnabled =
+	pixelCtx.webkitImageSmoothingEnabled =
+	pixelCtx.msImageSmoothingEnabled = false
+
 /**
  * 像素化dom
  */
@@ -25,8 +30,6 @@ const canvasCtx = canvasDOM.getContext('2d')
 const fileDOM = document.getElementById('file')
 const precisionDOM = document.getElementById('precision')
 const downloaderDOM = document.getElementById('downloader')
-
-var file
 
 /**
  * 精度
@@ -55,9 +58,9 @@ copyDOM.addEventListener('click', () => {
 
 precisionDOM.addEventListener('change', (e) => {
 	precision = e.target.value
-	
+
 	toPixel()
-	
+
 	return true
 })
 
@@ -66,9 +69,10 @@ fileDOM.addEventListener('change', async e => {
 	if (!files?.length) {
 		return
 	}
-	
-	file = files[0]
-	await toPixel()
+
+	await setOriginal(files[0])
+
+	toPixel()
 
 	activityDOM.style.display = 'none'
 	mainDOM.style.display = 'block'
@@ -76,7 +80,7 @@ fileDOM.addEventListener('change', async e => {
 	utools.showMainWindow()
 })
 
-const toPixel = async function() {
+const setOriginal = async function(file) {
 	const [promise, onResolve, onReject] = createPromise()
 
 	const img = await readFile(file)
@@ -89,28 +93,26 @@ const toPixel = async function() {
 	srcDOM.width = srcDOM.naturalWidth * scale
 	srcDOM.height = srcDOM.naturalHeight * scale
 
-	//通过canvas缩小原图
-	canvasDOM.width = precision * srcDOM.width / 100
-	canvasDOM.height = precision * srcDOM.height / 100
-	canvasCtx.drawImage(srcDOM, 0, 0, canvasDOM.width, canvasDOM.height)
-
 	pixelDOM.width = srcDOM.width
 	pixelDOM.height = srcDOM.height
 
-	pixelCtx.imageSmoothingEnabled =
-		pixelCtx.mozImageSmoothingEnabled =
-		pixelCtx.webkitImageSmoothingEnabled =
-		pixelCtx.msImageSmoothingEnabled = false
-
-	//将缩小后的原图画在输出canvas上
-	pixelCtx.drawImage(canvasDOM, 0, 0, pixelDOM.width, pixelDOM.height)
-
-	downloaderDOM.href = pixelDOM.toDataURL('image/png', 1)
 	downloaderDOM.download = 'pixel_' + file.name.split('.')[0] + '.png'
 
 	onResolve()
 
 	return promise
+}
+
+const toPixel = async function() {
+	//通过canvas缩小原图
+	canvasDOM.width = precision * srcDOM.width / 100
+	canvasDOM.height = precision * srcDOM.height / 100
+	canvasCtx.drawImage(srcDOM, 0, 0, canvasDOM.width, canvasDOM.height)
+
+	//将缩小后的原图画在输出canvas上
+	pixelCtx.drawImage(canvasDOM, 0, 0, pixelDOM.width, pixelDOM.height)
+
+	downloaderDOM.href = pixelDOM.toDataURL('image/png', 1)
 }
 
 const readFile = function(file) {
